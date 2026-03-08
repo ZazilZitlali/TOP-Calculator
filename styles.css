@@ -1,0 +1,82 @@
+html,
+body {
+  min-height: 100dvh;
+}
+
+body {
+  background-color: #a2d2ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen {
+  background-color: #a2d2ff;
+}
+
+.screen,
+.buttons {
+  margin: 10px;
+}
+
+.screenTop {
+}
+
+.container {
+  /* height: 600px;
+    width: 400px; */
+
+  display: flex;
+  flex-direction: column;
+  background-color: #ffafcc;
+}
+
+/* .innerContainer {
+    height: 600px;
+    width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    background-color: #ffafcc;
+} */
+
+.buttons {
+  display: flex;
+  flex: 1;
+  margin-top: 10px;
+}
+
+button {
+  border-radius: 8px;
+  font-size: 24px;
+  margin: 1px;
+  background-color: #cdb4db;
+}
+
+.row {
+  display: flex;
+}
+
+.left,
+.right {
+  display: flex;
+  flex-direction: column;
+}
+
+.left button {
+  height: 80px;
+  width: 80px;
+}
+
+#zero {
+  flex: 1;
+}
+
+.right button {
+  width: 60px;
+  height: 80px;
+}
+
+#equals {
+  flex: 1;
+}
