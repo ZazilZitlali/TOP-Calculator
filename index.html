@@ -4,46 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css" />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
     <title>Calculator</title>
   </head>
   <body>
     <div class="container">
-      <div class="innerContainer">
-        <div class="screen">
-            <div class="screenTop"><p>screenTop</p></div>
-            <div class="screenMain"><p>screenMain</p></div>
+      <div class="screen">
+        <div class="screenTop"></div>
+        <div class="screenMain">0</div>
+      </div>
+      <div class="buttons">
+        <div class="left">
+          <div class="row" id="rowOne">
+            <button id="seven">7</button>
+            <button id="eight">8</button>
+            <button id="nine">9</button>
+            <button class="operator" id="divide">&divide;</button>
+          </div>
+          <div class="row" id="rowTwo">
+            <button id="four">4</button>
+            <button id="five">5</button>
+            <button id="six">6</button>
+            <button class="operator" id="multiply">x</button>
+          </div>
+          <div class="row" id="rowThree">
+            <button id="one">1</button>
+            <button id="two">2</button>
+            <button id="three">3</button>
+            <button class="operator" id="minus">-</button>
+          </div>
+          <div class="row" id="rowFour">
+            <button id="zero">0</button>
+            <button class="operator" id="add">+</button>
+          </div>
         </div>
-        <div class="buttons">
-          <div class="left">
-            <div class="row" id="one">
-                <button>7</button>
-                <button>8</button>
-                <button>9</button>
-                <button>&divide;</button>
-            </div>
-            <div class="row" id="two">
-                <button>4</button>
-                <button>5</button>
-                <button>6</button>
-                <button>x</button>
-            </div>
-            <div class="row" id="three">
-                <button>1</button>
-                <button>2</button>
-                <button>3</button>
-                <button>-</button>
-            </div>
-            <div class="row" id="four">
-                <button id="zero">0</button>
-                <button id="add">+</button>
-            </div>
-          </div>
-          <div class="right">
-            <button id="backspace"><i class="material-icons" style="font-size:16px">backspace</i></button>
-            <button id="clear">AC</button>
-            <button id="equals">=</button>
-          </div>
+        <div class="right">
+          <button id="backspace">
+            <i class="material-icons" style="font-size: 16px">backspace</i>
+          </button>
+          <button id="clear">AC</button>
+          <button id="equals">=</button>
         </div>
       </div>
     </div>

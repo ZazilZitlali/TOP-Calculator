@@ -3,63 +3,57 @@ body {
   min-height: 100dvh;
 }
 
-body {
+body,
+.screen {
   background-color: #a2d2ff;
-  display: flex;
+}
+
+body {
   justify-content: center;
   align-items: center;
 }
 
 .screen {
-  background-color: #a2d2ff;
+  justify-content: space-between;
 }
 
 .screen,
-.buttons {
+.buttons,
+.screenTop,
+.screenMain {
   margin: 10px;
 }
 
-.screenTop {
+.screenMain,
+button {
+  font-size: 24px;
 }
 
 .container {
-  /* height: 600px;
-    width: 400px; */
-
-  display: flex;
-  flex-direction: column;
+  height: 500px;
   background-color: #ffafcc;
-}
-
-/* .innerContainer {
-    height: 600px;
-    width: 400px;
-
-    display: flex;
-    flex-direction: column;
-    background-color: #ffafcc;
-} */
-
-.buttons {
-  display: flex;
-  flex: 1;
-  margin-top: 10px;
 }
 
 button {
   border-radius: 8px;
-  font-size: 24px;
   margin: 1px;
   background-color: #cdb4db;
 }
 
-.row {
+.row,
+.left,
+.right,
+.buttons,
+.container,
+.screen,
+body {
   display: flex;
 }
 
 .left,
-.right {
-  display: flex;
+.right,
+.container,
+.screen {
   flex-direction: column;
 }
 
@@ -68,15 +62,15 @@ button {
   width: 80px;
 }
 
-#zero {
+#zero,
+#equals,
+.screen,
+.screenTop,
+.screenMain {
   flex: 1;
 }
 
 .right button {
   width: 60px;
   height: 80px;
-}
-
-#equals {
-  flex: 1;
 }
