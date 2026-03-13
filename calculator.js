@@ -19,12 +19,18 @@ buttons.forEach((button) => {
   button.addEventListener("click", (event) => {
     let target = event.target;
 
+    if (target === document.querySelector("#divide")){
+      target = divide;
+    };
+
     if (target.id in numbers) {
       let digit = target.id;
 
       onDigitClick(numbers[digit]);
     } else if (target.id in operators){
       let op = target.id;
+
+
       console.log(operators[op]);
       onOperatorClick(operators[op]);
     }
@@ -90,7 +96,7 @@ function onDigitClick(digit) {
 }
 
 function onOperatorClick(op) {
-  screenTop.textContent = screenMain.textContent + " " + operator;
+  screenTop.textContent = screenMain.textContent + " " + op;
   screenMain.textContent = "";
   operator = op;
   operatorPicked = true;
@@ -115,7 +121,7 @@ const numbers = {
 };
 
 const operators = {
-  '&divide;': '/',
+  divide: '/',
   multiply: '*',
   minus: '-',
   add: '+',
