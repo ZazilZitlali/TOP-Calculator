@@ -45,8 +45,28 @@ buttons.forEach((button) => {
 });
 
 backspace.addEventListener("keydown", (event) => {
-  if (event.code === "Backspace"){
-    backspaceButton();
+  console.log(event);
+  if (Number(event.key)) {
+    console.log("Digit detected: " + event.key);
+    onDigitClick(event.key);
+  }
+
+  if (event.key === "+" || event.key === "-" || event.key === "*" || event.key === "/"){
+    onOperatorClick(event.key);
+  }
+
+  switch (event.key) {
+    case "Backspace":
+      backspaceButton();
+      break;
+    case "=":
+      equalsButton();
+      break;
+    case ".":
+      decimalButton();
+      break;
+    case "Enter":
+      equalsButton();
   }
 });
 
@@ -118,20 +138,15 @@ function onDigitClick(digit) {
 }
 
 function onOperatorClick(op) {
-
   if (!includesDecimal(screenMain.textContent)) {
     screenTop.textContent = screenMain.textContent + " " + op;
   } else {
-    screenTop.textContent =`${+screenMain.textContent + 0.0} ${op}`;
+    screenTop.textContent = `${+screenMain.textContent + 0.0} ${op}`;
   }
 
   screenMain.textContent = "";
   operator = op;
   operatorPicked = true;
-}
-
-function isZero() {
-  return screenMain.textContent === "0";
 }
 
 function equalsButton() {
