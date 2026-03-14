@@ -2,6 +2,7 @@ const screenMain = document.querySelector(".screenMain");
 const screenTop = document.querySelector(".screenTop");
 
 const buttons = document.querySelectorAll("button");
+const backspace = document.querySelector("body");
 
 let operatorPicked = false;
 let firstNumber;
@@ -11,7 +12,6 @@ let operator;
 buttons.forEach((button) => {
   button.addEventListener("click", (event) => {
     let target = event.target;
-    console.log("target.id: " + target.id);
 
     if (target === document.querySelector("#divide")) {
       target = divide;
@@ -37,8 +37,17 @@ buttons.forEach((button) => {
       case "equals":
         equalsButton();
         break;
+      case "decimal":
+        decimalButton();
+        break;
     }
   });
+});
+
+backspace.addEventListener("keydown", (event) => {
+  if (event.code === "Backspace"){
+    backspaceButton();
+  }
 });
 
 function operate(op, num, num2) {
@@ -55,10 +64,16 @@ function operate(op, num, num2) {
 }
 
 function checkIfZero() {
-  if (screenMain.textContent == 0) {
+  if (screenMain.textContent == 0 && !includesDecimal(screenMain.textContent)) {
     return true;
   }
   return false;
+}
+
+function includesDecimal(string) {
+  const split = string.split("");
+
+  return split.includes(".");
 }
 
 function operatorPickedFunc() {
@@ -103,7 +118,13 @@ function onDigitClick(digit) {
 }
 
 function onOperatorClick(op) {
-  screenTop.textContent = screenMain.textContent + " " + op;
+
+  if (!includesDecimal(screenMain.textContent)) {
+    screenTop.textContent = screenMain.textContent + " " + op;
+  } else {
+    screenTop.textContent =`${+screenMain.textContent + 0.0} ${op}`;
+  }
+
   screenMain.textContent = "";
   operator = op;
   operatorPicked = true;
@@ -136,6 +157,15 @@ function equalsButton() {
   operatorPicked = false;
   firstNumber = +screenMain.textContent;
 }
+
+function decimalButton() {
+  const split = screenMain.textContent.split("");
+
+  if (!split.includes(".")) {
+    screenMain.textContent += ".";
+  }
+}
+
 const numbers = {
   zero: 0,
   one: 1,
