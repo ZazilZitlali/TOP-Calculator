@@ -45,7 +45,6 @@ buttons.forEach((button) => {
 });
 
 backspace.addEventListener("keydown", (event) => {
-  console.log(event);
   if (Number(event.key) || event.key === '0') {
     onDigitClick(+event.key);
   }
