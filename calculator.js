@@ -1,14 +1,7 @@
 const screenMain = document.querySelector(".screenMain");
 const screenTop = document.querySelector(".screenTop");
 
-const clear = document.querySelector("#clear");
-const backspace = document.querySelector("#backspace");
-
-clear.addEventListener("click", clearButton);
-backspace.addEventListener("click", backspaceButton);
-
-let buttons = document.querySelectorAll("button");
-
+const buttons = document.querySelectorAll("button");
 
 let operatorPicked = false;
 let firstNumber;
@@ -18,21 +11,32 @@ let operator;
 buttons.forEach((button) => {
   button.addEventListener("click", (event) => {
     let target = event.target;
+    console.log("target.id: " + target.id);
 
-    if (target === document.querySelector("#divide")){
+    if (target === document.querySelector("#divide")) {
       target = divide;
-    };
+    }
 
     if (target.id in numbers) {
       let digit = target.id;
 
       onDigitClick(numbers[digit]);
-    } else if (target.id in operators){
+    } else if (target.id in operators) {
       let op = target.id;
 
-
-      console.log(operators[op]);
       onOperatorClick(operators[op]);
+    }
+
+    switch (target.id) {
+      case "clear":
+        clearButton();
+        break;
+      case "backspace":
+        backspaceButton();
+        break;
+      case "equals":
+        equalsButton();
+        break;
     }
   });
 });
@@ -76,12 +80,15 @@ function clearButton() {
   operator = "";
 }
 
-function backspaceButton(){
+function backspaceButton() {
   const screenMainLength = screenMain.textContent.length;
-  
-  if (screenMainLength > 1){
-    screenMain.textContent = screenMain.textContent.substring(screenMainLength - 1, 0);
-  } else if (+screenMain.textContent > 0){
+
+  if (screenMainLength > 1) {
+    screenMain.textContent = screenMain.textContent.substring(
+      screenMainLength - 1,
+      0,
+    );
+  } else if (+screenMain.textContent > 0) {
     screenMain.textContent = 0;
   }
 }
@@ -106,6 +113,29 @@ function isZero() {
   return screenMain.textContent === "0";
 }
 
+function equalsButton() {
+  switch (operator) {
+    case "+":
+      screenTop.textContent = screenTop.textContent + " " + secondNumber + " =";
+      screenMain.textContent = firstNumber + secondNumber;
+      break;
+    case "-":
+      screenTop.textContent = screenTop.textContent + " " + secondNumber + " =";
+      screenMain.textContent = firstNumber - secondNumber;
+      break;
+    case "*":
+      screenTop.textContent = screenTop.textContent + " " + secondNumber + " =";
+      screenMain.textContent = firstNumber * secondNumber;
+      break;
+    case "/":
+      screenTop.textContent = screenTop.textContent + " " + secondNumber + " =";
+      screenMain.textContent = firstNumber / secondNumber;
+      break;
+  }
+
+  operatorPicked = false;
+  firstNumber = +screenMain.textContent;
+}
 const numbers = {
   zero: 0,
   one: 1,
@@ -121,8 +151,8 @@ const numbers = {
 };
 
 const operators = {
-  divide: '/',
-  multiply: '*',
-  minus: '-',
-  add: '+',
+  divide: "/",
+  multiply: "*",
+  minus: "-",
+  add: "+",
 };
